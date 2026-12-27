@@ -1,10 +1,16 @@
 package com.bustw.app;
-import android.app.*;
-import android.content.*;
-import android.content.res.*;
-import android.os.*;
-import android.util.*;
-import android.webkit.*;
+import android.app.Activity;
+import android.app.PictureInPictureParams;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Rational;
+import android.webkit.JavaScriptInterface;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
 public class MainActivity extends Activity {
   WebView wv;
   Handler h = new Handler(Looper.getMainLooper());
@@ -28,7 +34,7 @@ public class MainActivity extends Activity {
     }, "AndroidApp");
     wv.loadUrl("file:///android_asset/index.html");
     if (Build.VERSION.SDK_INT >= 23) {
-      requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_BACKGROUND_LOCATION"}, 1);
+      requestPermissions(new String[]{"android.permission.ACCESS_FINE_LOCATION","android.permission.ACCESS_BACKGROUND_LOCATION"}, 1);
     }
     if (Build.VERSION.SDK_INT >= 26) {
       startForegroundService(new Intent(this, GpsService.class));

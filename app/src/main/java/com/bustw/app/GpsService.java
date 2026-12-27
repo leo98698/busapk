@@ -1,8 +1,15 @@
 package com.bustw.app;
-import android.app.*;
-import android.content.*;
-import android.location.*;
-import android.os.*;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.Service;
+import android.content.Intent;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.IBinder;
 public class GpsService extends Service implements LocationListener {
   public static double lat = 0, lon = 0;
   @override public int onStartCommand(Intent i, int f, int id) {
@@ -19,9 +26,9 @@ public class GpsService extends Service implements LocationListener {
     } catch (Exception e) {}
     return START_STICKY;
   }
-  @override public void onLocationChanged(Location l) {
-    lat = l.getLatitude();
-    lon = l.getLongitude();
-  }
+  @Override public void onLocationChanged(Location l) { lat = l.getLatitude(); lon = l.getLongitude(); }
+  @Override public void onStatusChanged(String p, int s, Bundle e) {}
+  @Override public void onProviderEnabled(String p) {}
+  @override public void onProviderDisabled(String p) {}
   @Override public IBinder onBind(Intent i) { return null; }
 }
