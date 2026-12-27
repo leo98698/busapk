@@ -1,4 +1,4 @@
-﻿package com.bustw.app;
+package com.bustw.app;
 import android.app.Activity;
 import android.app.PictureInPictureParams;
 import android.content.Intent;
