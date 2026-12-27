@@ -12,7 +12,7 @@ import android.os.Bundle;
 import android.os.IBinder;
 public class GpsService extends Service implements LocationListener {
   public static double lat = 0, lon = 0;
-  @override public int onStartCommand(Intent i, int f, int id) {
+  @Override public int onStartCommand(Intent i, int f, int id) {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
     if (Build.VERSION.SDK_INT >= 26) {
       nm.createNotificationChannel(new NotificationChannel("gps", "GPS", NotificationManager.IMPORTANCE_LOW));
@@ -29,6 +29,6 @@ public class GpsService extends Service implements LocationListener {
   @Override public void onLocationChanged(Location l) { lat = l.getLatitude(); lon = l.getLongitude(); }
   @Override public void onStatusChanged(String p, int s, Bundle e) {}
   @Override public void onProviderEnabled(String p) {}
-  @override public void onProviderDisabled(String p) {}
+  @Override public void onProviderDisabled(String p) {}
   @Override public IBinder onBind(Intent i) { return null; }
 }

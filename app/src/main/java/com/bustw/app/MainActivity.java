@@ -8,7 +8,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Rational;
-import android.webkit.JavaScriptInterface;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 public class MainActivity extends Activity {
@@ -19,11 +19,11 @@ public class MainActivity extends Activity {
     wv = new WebView(this);
     setContentView(wv);
     WebSettings ws = wv.getSettings();
-    ws.setJavaScriptEnabled(true);
+    ws.setJavascriptEnabled(true);
     ws.setDomStorageEnabled(true);
     ws.setAllowFileAccess(true);
     ws.setMediaPlaybackRequiresUserGesture(false);
-    wv.addJavaScriptInterface(new Object() {
+    wv.addJavascriptInterface(new Object() {
       @JavascriptInterface public void pip() {
         if (Build.VERSION.SDK_INT >= 24) {
           try {
@@ -44,14 +44,14 @@ public class MainActivity extends Activity {
     h.postDelayed(new Runnable() {
       @Override public void run() {
         if (GpsService.lat != 0) {
-          wv.evaluateJavaScript("if(typeof find==='function')find(" + GpsService.lat + "," + GpsService.lon + ")", null);
+          wv.evaluateJavascript("if(typeof find==='function')find(" + GpsService.lat + "," + GpsService.lon + ")", null);
         }
         h.postDelayed(this, 1500);
       }
     }, 1500);
   }
-  @Override public void onPictureInPictureModeChanged(bool inPiP, Configuration c) {
+  @Override public void onPictureInPictureModeChanged(boolean inPiP, Configuration c) {
     super.onPictureInPictureModeChanged(inPiP, c);
-    wv.evaluateJavaScript("if(document.querySelector('.ctrl'))document.querySelector('.ctrl').style.display='" + (inPiP ? "none" : "block") + "';if(document.querySelector('.bell-box'))document.querySelector('.bell-box').style.display='" + (inPiP ? "none" : "block") + "';", null);
+    wv.evaluateJavascript("if(document.querySelector('.ctrl'))document.querySelector('.ctrl').style.display='" + (inPiP ? "none" : "block") + "';if(document.querySelector('.bell-box'))document.querySelector('.bell-box').style.display='" + (inPiP ? "none" : "block") + "';", null);
   }
 }
