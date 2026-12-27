@@ -1,1 +1,1 @@
-plugins{id("com.android.application")version"8.2.2"}android{namespace="com.bustw.app";compileSdk=34;defaultConfig{applicationId="com.bustw.app";minSdk=24;targetSdk=34;versionCode=1;versionName="7.0"}}
+plugins{id("com.android.application")version"8.2.2"}android{namespace="com.bustw.app";compileSdk=34;defaultConfig{applicationId="com.bustw.app";minSdk=24;targetSdk=34;versionCode=2;versionName="7.1"}androidResources{noCompress+="html"}}
